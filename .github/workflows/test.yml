@@ -29,8 +29,10 @@ jobs:
           unzip protoc-${{ matrix.protoc_version }}-linux-x86_64.zip
           sudo mv bin/protoc /usr/local/bin/protoc
           protoc --version
-      - uses: actions/checkout@v4
-      - uses: ruby/setup-ruby@v1
+      - uses: actions/checkout@v4.4.0
+      - name: Verify actions.lock
+        uses: github/gh-actions-lock@verify/v0.5.1
+      - uses: ruby/setup-ruby@v1.348.0
         with:
           ruby-version: "${{ matrix.ruby }}"
           bundler: none
