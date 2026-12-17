@@ -30,7 +30,7 @@ jobs:
           sudo mv bin/protoc /usr/local/bin/protoc
           protoc --version
       - uses: actions/checkout@v4.4.0
-      - uses: ruby/setup-ruby@v1.348.0
+      - uses: ruby/setup-ruby@v1.349.0
         with:
           ruby-version: "${{ matrix.ruby }}"
           bundler: none
